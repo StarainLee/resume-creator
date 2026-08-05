@@ -1,0 +1,190 @@
+/* ===========================================================
+ * 简历样式表 — 单页 A4
+ * 修改后跑 build.py 重新出成品
+ * =========================================================== */
+
+/* ----- A4 页面与基础排版 ----- */
+@page {
+  size: A4;
+  margin: 0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 210mm; height: 297mm;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  color: #1f2937;
+  font-size: 8.8pt;
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.page {
+  width: 210mm; height: 297mm;
+  padding: 7mm 11mm 6mm 11mm;
+  display: flex; flex-direction: column;
+}
+
+/* ----- 顶部:姓名 / 联系方式 / 头像(独立列) ----- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 21mm;
+  column-gap: 8mm;
+  align-items: center;
+  padding-bottom: 3.4mm;
+  border-bottom: 1.3pt solid #1f2937;
+}
+.hero-left h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #0f172a;
+  margin-bottom: 1.4mm;
+  line-height: 1.0;
+}
+.hero-left .tagline {
+  font-size: 9pt;
+  color: #4b5563;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.8mm;
+}
+.hero-left .contact {
+  font-size: 8.4pt;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+}
+.hero-left .contact span + span { margin-left: 4mm; }
+.hero-left .contact b { color: #1f2937; font-weight: 600; }
+
+.hero-right { display: flex; justify-content: flex-end; }
+.hero-right img {
+  width: 21mm; height: 26mm;
+  object-fit: cover;
+  border: 0.6pt solid #d1d5db;
+}
+
+/* ----- 主体节标题 ----- */
+section { margin-top: 1.6mm; }
+.section-title {
+  display: flex; align-items: baseline; gap: 3mm;
+  margin-bottom: 0.8mm;
+}
+.section-title h2 {
+  font-size: 10.4pt;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.14em;
+  position: relative;
+  padding-left: 3mm;
+}
+.section-title h2::before {
+  content: "";
+  position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 2pt; height: 10.4pt;
+  background: #b08d57;
+}
+.section-title .en {
+  font-size: 7.2pt;
+  color: #b08d57;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.section-rule {
+  height: 0.4pt;
+  background: #e5e7eb;
+  margin-bottom: 1.6mm;
+}
+
+/* ----- 工作 / 实习 单位行 ----- */
+.org {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: 1mm;
+}
+.org .name { font-weight: 700; color: #0f172a; font-size: 9.2pt; letter-spacing: 0.04em; }
+.org .meta { color: #6b7280; font-size: 8pt; letter-spacing: 0.04em; }
+.org .role { color: #4b5563; font-size: 8.4pt; margin-top: 0.4mm; }
+
+/* 教育行 */
+.edu-row {
+  display: grid;
+  grid-template-columns: 60mm 1fr 30mm 32mm;
+  column-gap: 3mm;
+  align-items: baseline;
+  padding: 0.3mm 0;
+}
+.edu-row .sch { font-weight: 600; color: #0f172a; font-size: 9pt; }
+.edu-row .maj { color: #374151; font-size: 8.6pt; }
+.edu-row .deg { color: #4b5563; font-size: 8.4pt; }
+.edu-row .when { color: #6b7280; font-size: 8pt; text-align: right; }
+.honor {
+  margin-top: 0.8mm;
+  color: #374151;
+  font-size: 8.4pt;
+  line-height: 1.45;
+}
+.honor b { color: #0f172a; font-weight: 600; }
+
+/* ----- 子标题(项目分组,4 个工作模块) ----- */
+.sub {
+  margin-top: 0.8mm;
+  margin-bottom: 0.2mm;
+  font-weight: 700;
+  color: #6b4f1d;
+  font-size: 9pt;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #f5ecd9 0%, #f5ecd9 60%, transparent 100%);
+  padding: 0.2mm 3mm 0.2mm 2.4mm;
+  border-left: 2.2pt solid #b08d57;
+  display: block;
+}
+.sub .sub-en {
+  color: #b08d57;
+  font-size: 7.2pt;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  margin-left: 3mm;
+  text-transform: uppercase;
+}
+
+/* ----- bullets ----- */
+ul { list-style: none; }
+ul li {
+  position: relative;
+  padding-left: 3.4mm;
+  margin-top: 0.4mm;
+  line-height: 1.45;
+  color: #1f2937;
+  font-size: 8.4pt;
+  text-align: justify;
+}
+ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.4mm;
+  top: 1.2mm;
+  width: 1.4mm; height: 1.4mm;
+  background: #b08d57;
+  transform: rotate(45deg);
+}
+ul li b { color: #0f172a; font-weight: 600; }
+
+/* AI 经历采用稍紧凑 */
+.ai-list li { font-size: 8.4pt; }
+
+/* ----- 底部个人总结 ----- */
+.summary-section { margin-top: 1.2mm; }
+.summary {
+  font-size: 8.2pt;
+  line-height: 1.45;
+  color: #374151;
+  text-align: justify;
+  padding: 1mm 2.4mm;
+  background: #fbf8f1;
+  border-left: 2pt solid #b08d57;
+}
+.summary b { color: #0f172a; font-weight: 600; }
+
+/* ----- 工具类 ----- */
+.accent { color: #b08d57; }
+strong, b { font-weight: 600; }

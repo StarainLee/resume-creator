@@ -1,0 +1,7 @@
+# 工作经历的「公司行」— 顶部只有这一行,子模块通过 experience/01-xxx.yaml 拆分
+#
+# 字段说明:
+#   company : 公司名称
+#   meta    : 岗位 · 城市 · 起止时间(用 &nbsp;·&nbsp; 作为分隔符更美观)
+company: 某某公司
+meta: 某某岗位 &nbsp;·&nbsp; 某市 &nbsp;·&nbsp; 2023.06 – 至今

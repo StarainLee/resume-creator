@@ -1,0 +1,9 @@
+# resume-builder 依赖
+# 一键安装:pip3 install --user -r requirements.txt
+#         (macOS 系统 Python 需加 --break-system-packages)
+
+pyyaml>=6.0
+pypdf>=4.0
+
+# 可选:PDF 预览兜底(macOS 没装 sips、Linux 没装 pdftoppm 时用)
+# pypdfium2>=4.0

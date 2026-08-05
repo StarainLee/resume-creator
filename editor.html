@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简历编辑器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+    color: #1f2937;
+    background: #f7f5f0;
+    font-size: 14px;
+  }
+  body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+  /* ----- 顶栏 ----- */
+  header {
+    height: 48px;
+    background: #0f172a;
+    color: #f5ecd9;
+    display: flex; align-items: center;
+    padding: 0 18px;
+    flex-shrink: 0;
+  }
+  header h1 {
+    font-size: 15px; font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  header .accent { color: #b08d57; margin-right: 6px; }
+  header .spacer { flex: 1; }
+  header .btn-group { display: flex; gap: 8px; }
+  header button {
+    height: 30px; padding: 0 14px;
+    background: #b08d57; color: #0f172a;
+    border: none; border-radius: 4px;
+    font-weight: 600; cursor: pointer;
+    font-size: 12.5px; letter-spacing: 0.05em;
+    transition: background 0.15s;
+  }
+  header button:hover { background: #c9a36a; }
+  header button:disabled { background: #6b7280; color: #d1d5db; cursor: not-allowed; }
+  header button.secondary { background: transparent; border: 1px solid #6b7280; color: #d1d5db; }
+  header button.secondary:hover { background: #1f2937; border-color: #b08d57; color: #f5ecd9; }
+
+  /* ----- 主体三栏 ----- */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 230px 1fr 380px;
+    overflow: hidden;
+  }
+
+  /* 左:文件列表 */
+  .sidebar {
+    background: #fbf8f1;
+    border-right: 1px solid #e5e7eb;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+  .sidebar .group-title {
+    font-size: 11px; color: #6b7280;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 10px 16px 4px;
+    font-weight: 600;
+  }
+  .file-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    border-left: 2.5px solid transparent;
+    font-size: 13px;
+    color: #374151;
+    transition: background 0.1s;
+    line-height: 1.35;
+  }
+  .file-item:hover { background: #f5ecd9; }
+  .file-item.active {
+    background: #f5ecd9;
+    border-left-color: #b08d57;
+    color: #6b4f1d;
+    font-weight: 600;
+  }
+  .file-item.dirty::after {
+    content: "●";
+    color: #b08d57;
+    margin-left: 6px;
+  }
+
+  /* 中:编辑器 */
+  .editor-wrap {
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+  }
+  .editor-toolbar {
+    height: 36px;
+    background: #fbf8f1;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 16px;
+    display: flex; align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .editor-toolbar .filename {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 13px;
+  }
+  .editor-toolbar .status {
+    color: #6b7280; font-size: 12px;
+    margin-left: auto;
+  }
+  .editor-toolbar .status.dirty { color: #b08d57; font-weight: 600; }
+  .editor-toolbar .status.ok { color: #16a34a; }
+  .editor-toolbar .status.err { color: #dc2626; }
+  textarea#editor {
+    flex: 1;
+    border: none;
+    padding: 14px 18px;
+    font-family: "SF Mono", Menlo, Consolas, "Source Code Pro", monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #1f2937;
+    resize: none;
+    outline: none;
+    tab-size: 2;
+    background: #fff;
+  }
+
+  /* 右:预览 + 日志 */
+  .right {
+    background: #f7f5f0;
+    border-left: 1px solid #e5e7eb;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .preview-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    background: #ecebe6;
+  }
+  .preview-wrap img {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  }
+  .preview-wrap .empty {
+    color: #9ca3af; font-size: 12px;
+    text-align: center; padding: 30px 0;
+  }
+  .build-log {
+    height: 130px;
+    border-top: 1px solid #e5e7eb;
+    background: #1f2937;
+    color: #d1d5db;
+    padding: 8px 12px;
+    overflow-y: auto;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    flex-shrink: 0;
+  }
+  .build-log .ok { color: #86efac; }
+  .build-log .err { color: #fca5a5; }
+  .build-log .hint { color: #9ca3af; }
+
+  .downloads {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #fbf8f1;
+    border-top: 1px solid #e5e7eb;
+    flex-shrink: 0;
+  }
+  .downloads a {
+    flex: 1;
+    text-align: center;
+    padding: 6px 10px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.1s;
+  }
+  .downloads a:hover {
+    border-color: #b08d57;
+    color: #6b4f1d;
+    background: #f5ecd9;
+  }
+
+  /* 加载遮罩 */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 100;
+  }
+  .overlay.show { display: flex; }
+  .overlay .box {
+    background: #fff;
+    padding: 22px 30px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #0f172a;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .overlay .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #b08d57;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 10px;
+    vertical-align: -2px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="accent">▎</span>简历编辑器 · 单页 A4 · 数据驱动</h1>
+  <div class="spacer"></div>
+  <div class="btn-group">
+    <button id="btn-save" class="secondary" title="保存当前文件(Ctrl+S)">💾 保存</button>
+    <button id="btn-build" title="保存当前 + 重新渲染 PDF">🚀 提交并渲染</button>
+  </div>
+</header>
+
+<main>
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <section class="editor-wrap">
+    <div class="editor-toolbar">
+      <span class="filename" id="filename">—</span>
+      <span class="status" id="status">未选择文件</span>
+    </div>
+    <textarea id="editor" spellcheck="false" placeholder="选择左侧文件开始编辑..."></textarea>
+  </section>
+
+  <aside class="right">
+    <div class="preview-wrap" id="preview-wrap">
+      <div class="empty">点击「提交并渲染」生成预览</div>
+    </div>
+    <div class="build-log" id="build-log"><span class="hint">$ 构建日志将显示在这里</span></div>
+    <div class="downloads">
+      <a id="dl-pdf" href="/api/pdf" download="resume.pdf">⬇ PDF</a>
+      <a id="dl-txt" href="/api/txt" download="resume.txt">⬇ TXT</a>
+    </div>
+  </aside>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="box"><span class="spinner"></span><span id="overlay-text">构建中...</span></div>
+</div>
+
+<script src="/editor.js"></script>
+</body>
+</html>

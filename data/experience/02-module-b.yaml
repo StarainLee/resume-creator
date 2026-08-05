@@ -1,0 +1,8 @@
+# 工作子模块 2 — 项目 / 方向 B
+# 如无需第二个子模块可直接删除本文件;想加更多子模块,复制本文件为 03-xxx.yaml / 04-xxx.yaml
+sub_title: 项目 / 方向 B
+bullets:
+  - label: 关键成果 1
+    text: "同上,STAR-R 结构讲清动作与结果。"
+  - label: 关键成果 2
+    text: "同上。"

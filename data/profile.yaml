@@ -1,0 +1,16 @@
+# 头部模块 — 姓名 / tagline / 联系方式 / 头像
+# 修改后跑 build.py 或在 Web 编辑器点「提交并渲染」
+#
+# 字段说明:
+#   name    : 姓名(中文姓名建议在字之间加空格,视觉更舒展,例如「张 三」)
+#   tagline : 一句话职业标签 / 目标岗位方向
+#   avatar  : 头像文件名(放在本目录 avatar.png,替换为你自己的头像)
+#   contact : 联系方式列表,每项一个 label + value
+name: 张 三
+tagline: 某某公司 · 某某岗位｜求职方向标签
+avatar: avatar.png
+contact:
+  - label: 电话
+    value: 138-0000-0000
+  - label: 邮箱
+    value: your.name@example.com
